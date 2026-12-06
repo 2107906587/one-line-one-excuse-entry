@@ -1,6 +1,6 @@
 # One Line, One Excuse
 
-This repository holds my entry for [One Line, One Excuse](https://make.fun/bounty/u-gendhis-one-line-one-excuse-cf344000).
+This repository holds my entry for [One Line, One Excuse](https://make.fun/bounty/u-gendhis-one-line-one-excuse-cf344000), a bounty that asks for a single humorous excuse a game studio might give for delaying its game yet again.
 
 ![Bounty](https://make.fun/badge/u-gendhis-one-line-one-excuse-cf344000.svg)
 ![Rank](https://make.fun/badge/u-gendhis-one-line-one-excuse-cf344000/2107906587/one-line-one-excuse-entry/rank.svg)
@@ -10,69 +10,71 @@ This repository holds my entry for [One Line, One Excuse](https://make.fun/bount
 
 > We delayed the game again because our coffee machine achieved sentience, unionized the office plants, and is now holding the final build hostage until we switch to better beans.
 
-The line is 177 characters long, which sits comfortably inside the 200-character limit.
+The line is 29 words and 177 characters long, which sits comfortably inside the bounty limit of 200 characters.
 
-## Why this line
+## What the joke is doing
 
-A delay announcement has one job: to be believed just long enough for
-the reader to smile instead of complain. The safest way to do that is
-to give the delay a cause that is completely absurd and completely
-specific at the same time, so the reader stops asking whether it is
-true and starts enjoying the picture instead.
+Every game delay announcement sounds the same, so the excuse here
+tries to stand out by taking an ordinary office object and letting
+it run away with the story. The coffee machine is the first thing to
+go wrong, because it is the one piece of equipment a studio actually
+cannot work without. Once it has woken up, it does the most
+human thing imaginable: it organises. The office plants make the
+perfect accomplices, because they are always there, they never get
+a say in anything, and nobody would suspect them of holding a
+grudge. Together they form the smallest possible picket line, and
+their demand is deliberately petty. They are not asking for better
+hours or a bigger budget. They want better beans, which is the one
+thing a tired development team would probably agree to in a
+heartbeat. That is the twist the line is built around: the ransom
+demand is so modest that the studio looks unreasonable for
+resisting it, and the machines end up sounding like the sensible
+party in the negotiation.
 
-That is what this line does, in three beats. First the coffee machine
-wakes up — a machine achieving sentience is a story everyone knows,
-and putting it in the office kitchen makes it feel close to home.
-Then it unionizes the office plants, which turns a lone robot into a
-workplace organiser and gives the joke its escalation: the machine is
-not just awake, it has built a coalition out of the furniture. And
-then the ransom arrives — the final build is being held hostage until
-the studio buys better beans — which gives the whole absurd situation
-a tidy, logical ending. The delay has a villain, a motive, and a
-demand, and the demand is the one thing every overworked developer
-would quietly agree with.
-
-There is a small extra pleasure in the choice of hostage, too. A game
-studio's final build is the thing everything else depends on, the file
-that has to ship, and the idea of it being held by a kitchen appliance
-over the quality of the coffee is exactly the kind of disproportion a
-good excuse needs. The line is 177 characters, a single sentence, and
-it leaves the reader with an image that is hard to forget: a row of
-office plants, standing in silent solidarity, while the coffee machine
-negotiates.
+The structure is three short movements inside a single sentence.
+First comes the plain fact, the game is delayed again, which grounds
+the line in a situation every player recognises. Then comes the
+cause, the coffee machine's sudden sentience and its instant turn
+to union politics, which is where the absurdity arrives. Finally
+comes the consequence, the finished build is being held hostage
+until the beans improve, which ties the whole thing together and
+gives the line its punchline. Nothing is explained twice and nothing
+is left hanging. A one-line excuse has no space for a second draft,
+so the sentence has to earn its laugh in one pass, and the way it
+does that is by letting each clause make the previous clause seem
+almost reasonable by comparison.
 
 ## How the script works
 
-The whole delivery lives in `main.py`, and it is intentionally simple.
-The entry line is defined once, as a single constant at the top of the
-file, so there is exactly one place where the wording exists and
-nothing can drift out of sync with it. From there the script does four
-small things:
+The entry lives in `main.py`, which is intentionally a very small
+program. It stores the sentence in a single variable called ENTRY,
+writes that variable to the file the grading harness reads, and
+prints it to the terminal so a human can see exactly what was
+submitted. That is the whole job, and the script does not try to do
+anything else. There is no text generation, no random choice, no
+network request and no hidden step between the sentence in the
+source code and the sentence in the output file. What you read in
+the file is what gets graded, which is exactly how a one-line entry
+should behave.
 
-1. It builds the output path with `pathlib`, pointing at
-   `/output/entry.txt`, the location the grader reads.
-2. It creates the output directory if it is missing, so a fresh run
-   never fails on a folder that does not exist yet.
-3. It writes the entry to that file as UTF-8, so the text on disk is
-   exactly the text defined in the script.
-4. It prints the line to the console, so anyone watching the run can
-   see what was delivered without opening the file.
-
-There are no arguments to pass, no configuration to set, and no
-network calls anywhere. It is a one-line entry with a one-job script,
-and the file says so in its own docstring.
-
-To run it:
+A few details are worth noting for anyone reading the code. The
+script uses pathlib for its paths, so it works the same way
+wherever it is run. It creates the output folder if it does not
+already exist, so it runs cleanly on a fresh machine. And it writes
+the file as UTF-8, which keeps the text identical on every system.
+Running it is a single command from the root of this repository:
 
 ```bash
 python main.py
 ```
 
-Afterwards, `/output/entry.txt` contains the entry line, and the same
-line is printed to the terminal.
+After it runs, the entry will be at `/output/entry.txt`, containing
+exactly the sentence quoted above, and the same sentence will also
+have been printed to your terminal.
 
-## Bounty facts
+## About the bounty
 
-- Reward: $2 USDC
-- Winners: 8
-- Deadline: 2026-12-07 11:20 CST
+This entry was made for the One Line, One Excuse bounty on make.fun.
+The reward is $2, shared across 8 winners, and the deadline is
+2026-12-07 11:20 CST. The bounty page is linked at the top of this
+file, and the entry itself is the single sentence quoted above.
